@@ -6,6 +6,7 @@ use App\Models\Tenant;
 use App\Tenancy\TenantContext;
 use Closure;
 use Filament\Facades\Filament;
+use Filament\Support\Facades\FilamentTimezone;
 use Illuminate\Http\Request;
 use Spatie\Permission\PermissionRegistrar;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,6 +29,7 @@ class ApplyTenantContext
             abort_if(! $tenant->isActive() && ! $user?->is_super_admin, 403, 'Este estudio está suspendido. Contacta a Metaline.');
 
             $this->context->set($tenant);
+            FilamentTimezone::set($tenant->timezone);
             app(PermissionRegistrar::class)->setPermissionsTeamId($tenant->id);
 
             // Los roles pudieron cargarse antes de fijar el equipo.

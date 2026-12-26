@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->tenantMiddleware([ApplyTenantContext::class], isPersistent: true)
             ->navigationGroups([
                 NavigationGroup::make('Atención'),
+                NavigationGroup::make('Estudio'),
                 NavigationGroup::make('Bot'),
                 NavigationGroup::make('Análisis'),
                 NavigationGroup::make('Administración'),
