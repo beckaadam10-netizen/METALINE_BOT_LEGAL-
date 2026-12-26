@@ -17,6 +17,12 @@ class Lawyer extends Model
 {
     use Auditable, BelongsToTenant, HasFactory, SoftDeletes;
 
+    /** Valores por defecto en memoria (iguales a los de la migración). */
+    protected $attributes = [
+        'receives_notifications' => true,
+        'is_active' => true,
+    ];
+
     protected function casts(): array
     {
         return [

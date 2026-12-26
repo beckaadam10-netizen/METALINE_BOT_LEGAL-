@@ -18,6 +18,11 @@ class Client extends Model
 {
     use Auditable, BelongsToTenant, HasFactory, SoftDeletes;
 
+    /** Valores por defecto en memoria (iguales a los de la migración). */
+    protected $attributes = [
+        'source' => 'whatsapp',
+    ];
+
     protected function casts(): array
     {
         return [

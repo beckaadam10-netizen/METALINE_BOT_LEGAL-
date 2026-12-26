@@ -22,6 +22,12 @@ class LegalRequest extends Model
 {
     use Auditable, BelongsToTenant, HasFactory, SoftDeletes;
 
+    /** Valores por defecto en memoria (iguales a los de la migración). */
+    protected $attributes = [
+        'status' => 'new',
+        'type' => 'consultation',
+    ];
+
     protected static function booted(): void
     {
         // Correlativo por estudio: SOL-000001, SOL-000002...

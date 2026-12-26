@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
 
         // Usuarios de prueba por rol (solo fuera de producción).
         if (! app()->isProduction()) {
-            $this->call(DemoUsersSeeder::class);
+            $this->call([DemoUsersSeeder::class, DemoDataSeeder::class]);
         }
     }
 }

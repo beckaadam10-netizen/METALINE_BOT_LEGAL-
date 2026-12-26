@@ -30,6 +30,7 @@ final class MetalineTheme
             ->darkMode(false)
             ->font('Inter')
             ->sidebarCollapsibleOnDesktop()
+            ->databaseNotifications()
             ->maxContentWidth(Width::Full);
     }
 }
