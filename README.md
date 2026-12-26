@@ -22,3 +22,4 @@ Bases de datos: `metaline_legal_bot` (desarrollo) y `metaline_legal_bot_test` (p
 
 - [Fase 1: Arquitectura](docs/FASE-1-arquitectura.md)
 - [Fase 2: Base de datos](docs/FASE-2-base-de-datos.md)
+- [Fase 3: Autenticación, usuarios y permisos](docs/FASE-3-autenticacion-usuarios.md)

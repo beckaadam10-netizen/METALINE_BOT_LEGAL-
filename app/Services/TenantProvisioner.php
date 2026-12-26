@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Authorization\PermissionRegistry;
 use App\Enums\BotMenuType;
 use App\Enums\BotOptionAction;
 use App\Enums\KeywordAction;
@@ -10,10 +11,13 @@ use App\Models\BotConfiguration;
 use App\Models\BotKeyword;
 use App\Models\BotMenu;
 use App\Models\BotOption;
+use App\Models\Role;
 use App\Models\Specialty;
 use App\Models\Tenant;
 use App\Tenancy\TenantContext;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 
 /**
  * Deja un estudio jurídico nuevo listo para usar: configuración del bot,
@@ -46,6 +50,7 @@ class TenantProvisioner
                 $specialties = $this->specialties();
                 $this->menus($specialties);
                 $this->keywords();
+                $this->roles($tenant);
             });
         });
     }
@@ -208,6 +213,34 @@ class TenantProvisioner
 
         foreach ($defaults as $keyword) {
             BotKeyword::firstOrCreate(['keyword' => $keyword['keyword']], $keyword);
+        }
+    }
+
+    /**
+     * Crea (si faltan) todos los permisos globales del catálogo.
+     */
+    public static function syncPermissions(): void
+    {
+        foreach (PermissionRegistry::all() as $name) {
+            Permission::findOrCreate($name, 'web');
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    /**
+     * Roles del sistema del estudio con sus permisos por defecto (no pisa ajustes existentes).
+     */
+    private function roles(Tenant $tenant): void
+    {
+        static::syncPermissions();
+
+        foreach (PermissionRegistry::defaultRoles() as $name => $permissions) {
+            $role = Role::firstOrCreate(['name' => $name, 'guard_name' => 'web', 'tenant_id' => $tenant->id]);
+
+            if ($role->wasRecentlyCreated) {
+                $role->syncPermissions($permissions);
+            }
         }
     }
 }

@@ -84,6 +84,11 @@ class Tenant extends Model
         return $this->hasMany(BotKeyword::class);
     }
 
+    public function roles(): HasMany
+    {
+        return $this->hasMany(Role::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status !== TenantStatus::Suspended;

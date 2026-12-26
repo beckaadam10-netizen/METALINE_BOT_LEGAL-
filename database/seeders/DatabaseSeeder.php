@@ -36,5 +36,10 @@ class DatabaseSeeder extends Seeder
         $provisioner->provision($demo);
 
         $this->command?->info('Estudio demo listo: '.$demo->name);
+
+        // Usuarios de prueba por rol (solo fuera de producción).
+        if (! app()->isProduction()) {
+            $this->call(DemoUsersSeeder::class);
+        }
     }
 }
